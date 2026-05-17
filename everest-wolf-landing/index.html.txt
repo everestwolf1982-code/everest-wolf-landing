@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everest Wolf - Botas de Calidad Premium</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        header {
+            background: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid rgba(255, 107, 53, 0.3);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            color: #ffffff;
+        }
+
+        .logo-wolf {
+            color: #FF6B35;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #FF6B35;
+        }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: #FF6B35;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #b0b0b0;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 4px;
+        }
+
+        .btn-primary {
+            background: #FF6B35;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: #ff8555;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #FF6B35;
+            color: #FF6B35;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 107, 53, 0.1);
+        }
+
+        .products {
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 0 20px;
+        }
+
+        .products h2 {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 60px;
+            letter-spacing: -1px;
+        }
+
+        .products h2 span {
+            color: #FF6B35;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background: rgba(255, 107, 53, 0.05);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            padding: 40px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .product-card:hover {
+            border-color: #FF6B35;
+            background: rgba(255, 107, 53, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #1a1a1a;
+        }
+
+        .carousel-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-prev, .carousel-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 107, 53, 0.7);
+            color: white;
+            border: none;
+            padding: 15px 15px;
+            cursor: pointer;
+            font-size: 20px;
+            z-index: 10;
+            transition: background 0.3s;
+            border-radius: 4px;
+        }
+
+        .carousel-prev:hover, .carousel-next:hover {
+            background: #FF6B35;
+        }
+
+        .carousel-prev {
+            left: 10px;
+        }
+
+        .carousel-next {
+            right: 10px;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .dot.active {
+            background: #FF6B35;
+        }
+
+        .product-card h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .product-card .price {
+            font-size: 32px;
+            color: #FF6B35;
+            font-weight: 900;
+            margin: 20px 0;
+        }
+
+        .product-card p {
+            color: #b0b0b0;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .product-card ul {
+            list-style: none;
+            text-align: left;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .product-card li {
+            color: #b0b0b0;
+            font-size: 14px;
+            padding: 8px 0;
+        }
+
+        .product-card li:before {
+            content: "✓ ";
+            color: #FF6B35;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .testimonials {
+            background: rgba(255, 107, 53, 0.05);
+            border-top: 1px solid rgba(255, 107, 53, 0.2);
+            border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+            padding: 80px 20px;
+            margin: 80px 0;
+        }
+
+        .testimonials-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonials h2 {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 60px;
+            letter-spacing: -1px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: rgba(10, 10, 10, 0.6);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .testimonial-card .stars {
+            color: #FF6B35;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-card p {
+            color: #d0d0d0;
+            margin-bottom: 20px;
+            font-size: 15px;
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        .testimonial-card .author {
+            font-weight: 600;
+            color: #FF6B35;
+            font-size: 14px;
+        }
+
+        .testimonial-card .author-detail {
+            color: #808080;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .cta-final {
+            max-width: 900px;
+            margin: 100px auto;
+            padding: 60px 40px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(255, 107, 53, 0.05) 100%);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            border-radius: 8px;
+        }
+
+        .cta-final h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .cta-final p {
+            font-size: 18px;
+            color: #b0b0b0;
+            margin-bottom: 30px;
+        }
+
+        footer {
+            background: rgba(10, 10, 10, 0.8);
+            border-top: 1px solid rgba(255, 107, 53, 0.2);
+            padding: 40px 20px;
+            text-align: center;
+            color: #808080;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .products h2,
+            .testimonials h2,
+            .cta-final h2 {
+                font-size: 32px;
+            }
+
+            .product-card,
+            .testimonial-card {
+                padding: 30px 20px;
+            }
+
+            .carousel-container {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">EVEREST <span class="logo-wolf">WOLF</span></div>
+            <nav>
+                <a href="#urbano">Urbano</a>
+                <a href="#aventura">Aventura</a>
+                <a href="#industrial">Industrial</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Botas de <span>Calidad Premium</span> que Duran</h1>
+        <p>Everest Wolf: para el trabajo, la aventura y tu estilo. Resistencia certificada, diseño explosivo.</p>
+        <div class="hero-cta">
+            <a href="https://wa.me/573502284757?text=Hola%20Everest%20Wolf%2C%20quiero%20informaci%C3%B3n%20sobre%20vuestras%20botas.%20%F0%9F%91%A2" class="btn btn-primary">Compra Ahora</a>
+            <a href="#productos" class="btn btn-secondary">Conoce Nuestras Líneas</a>
+        </div>
+    </section>
+
+    <section class="products" id="productos">
+        <h2>Tres Líneas, Una <span>Misión: Calidad</span></h2>
+        <div class="product-grid">
+            <!-- URBANO -->
+            <div class="product-card" id="urbano">
+                <div class="carousel-container">
+                    <div class="carousel-wrapper" id="carousel-urbano">
+                        <!-- Las imágenes se cargan con JavaScript -->
+                    </div>
+                    <button class="carousel-prev" onclick="prevSlide('urbano')">❮</button>
+                    <button class="carousel-next" onclick="nextSlide('urbano')">❯</button>
+                    <div class="carousel-dots" id="dots-urbano"></div>
+                </div>
+                <h3>Urbano</h3>
+                <div class="price">$160.000</div>
+                <p>Estilo premium que no sacrifica comodidad. Para el día a día con confianza.</p>
+                <ul>
+                    <li>Diseño exclusivo</li>
+                    <li>Comfort garantizado</li>
+                    <li>Durabilidad premium</li>
+                    <li>Resistencia probada</li>
+                </ul>
+                <a href="https://wa.me/573502284757?text=Hola%20Everest%20Wolf%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20botas%20urbano.%20%F0%9F%91%A2" class="btn btn-primary">Compra Urbano</a>
+            </div>
+
+            <!-- AVENTURA -->
+            <div class="product-card" id="aventura">
+                <div class="carousel-container">
+                    <div class="carousel-wrapper" id="carousel-aventura">
+                        <!-- Las imágenes se cargan con JavaScript -->
+                    </div>
+                    <button class="carousel-prev" onclick="prevSlide('aventura')">❮</button>
+                    <button class="carousel-next" onclick="nextSlide('aventura')">❯</button>
+                    <div class="carousel-dots" id="dots-aventura"></div>
+                </div>
+                <h3>Aventura</h3>
+                <div class="price">$160.000</div>
+                <p>Rinde más, dura más. Para quienes no se conforman en la montaña.</p>
+                <ul>
+                    <li>Suela resistente</li>
+                    <li>Soporte profesional</li>
+                    <li>Diseño técnico</li>
+                    <li>Agarre garantizado</li>
+                </ul>
+                <a href="https://wa.me/573502284757?text=Hola%20Everest%20Wolf%2C%20estoy%20interesado%20en%20las%20botas%20aventura%20para%20trekking%20y%20outdoor.%20%F0%9F%8F%94" class="btn btn-primary">Compra Aventura</a>
+            </div>
+
+            <!-- INDUSTRIAL -->
+            <div class="product-card" id="industrial">
+                <div class="carousel-container">
+                    <div class="carousel-wrapper" id="carousel-industrial">
+                        <!-- Las imágenes se cargan con JavaScript -->
+                    </div>
+                    <button class="carousel-prev" onclick="prevSlide('industrial')">❮</button>
+                    <button class="carousel-next" onclick="nextSlide('industrial')">❯</button>
+                    <div class="carousel-dots" id="dots-industrial"></div>
+                </div>
+                <h3>Industrial</h3>
+                <div class="price">$180.000</div>
+                <p>Protección que funciona. Para profesionales que no se conforman.</p>
+                <ul>
+                    <li>Punta de carbono</li>
+                    <li>Suela antideslizante</li>
+                    <li>Certificadas</li>
+                    <li>Protección real</li>
+                </ul>
+                <a href="https://wa.me/573502284757?text=Hola%20Everest%20Wolf%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20botas%20industriales%20con%20punta%20de%20carbono.%20%F0%9F%91%A2" class="btn btn-primary">Compra Industrial</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="testimonials-container">
+            <h2>Lo Que Dicen Nuestros <span>Clientes</span></h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Excelente calidad. El cambio de talla fue sin problema. Exactamente lo que buscaba para mi trabajo."</p>
+                    <div class="author">Juan Martínez</div>
+                    <div class="author-detail">35 años • Bogotá • Línea Industrial</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Llegaron más rápido de lo esperado y son comodísimas. Superaron mis expectativas. ¡Vuelvo a comprar!"</p>
+                    <div class="author">María García</div>
+                    <div class="author-detail">28 años • Medellín • Línea Urbano</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Me las recomendaron y no me arrepiento. Calidad premium a precio justo. Perfectas para trekking."</p>
+                    <div class="author">Carlos López</div>
+                    <div class="author-detail">42 años • Cali • Línea Aventura</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-final">
+        <h2>¿Listo para Botas que Duran?</h2>
+        <p>Elegí tu línea y escribe por WhatsApp. Respuesta inmediata, pago seguro.</p>
+        <a href="https://wa.me/573502284757?text=Hola%20Everest%20Wolf%2C%20quiero%20saber%20m%C3%A1s%20sobre%20sus%20botas.%20%F0%9F%91%A2" class="btn btn-primary">Contacta Ahora</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Everest Wolf. Botas de Calidad Premium. | Colombia</p>
+        <p style="margin-top: 10px; font-size: 12px;">WhatsApp: +57 350 228 4757</p>
+    </footer>
+
+    <script>
+        const carousels = {
+            urbano: { count: 11, current: 0 },
+            aventura: { count: 7, current: 0 },
+            industrial: { count: 3, current: 0 }
+        };
+
+        function initializeCarousel(name, count) {
+            const wrapper = document.getElementById(`carousel-${name}`);
+            const dotsContainer = document.getElementById(`dots-${name}`);
+
+            // Crear slides
+            for (let i = 1; i <= count; i++) {
+                const slide = document.createElement('div');
+                slide.className = `carousel-slide ${i === 1 ? 'active' : ''}`;
+                slide.innerHTML = `<img src="images/${name}/${i}.png" alt="${name} ${i}">`;
+                wrapper.appendChild(slide);
+            }
+
+            // Crear dots
+            for (let i = 0; i < count; i++) {
+                const dot = document.createElement('div');
+                dot.className = `dot ${i === 0 ? 'active' : ''}`;
+                dot.onclick = () => goToSlide(name, i);
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function nextSlide(name) {
+            const carousel = carousels[name];
+            carousel.current = (carousel.current + 1) % carousel.count;
+            updateCarousel(name);
+        }
+
+        function prevSlide(name) {
+            const carousel = carousels[name];
+            carousel.current = (carousel.current - 1 + carousel.count) % carousel.count;
+            updateCarousel(name);
+        }
+
+        function goToSlide(name, index) {
+            carousels[name].current = index;
+            updateCarousel(name);
+        }
+
+        function updateCarousel(name) {
+            const wrapper = document.getElementById(`carousel-${name}`);
+            const slides = wrapper.querySelectorAll('.carousel-slide');
+            const dots = document.getElementById(`dots-${name}`).querySelectorAll('.dot');
+
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === carousels[name].current) {
+                    slide.classList.add('active');
+                }
+            });
+
+            dots.forEach((dot, i) => {
+                dot.classList.remove('active');
+                if (i === carousels[name].current) {
+                    dot.classList.add('active');
+                }
+            });
+        }
+
+        // Inicializar carruseles cuando carga la página
+        window.addEventListener('DOMContentLoaded', () => {
+            initializeCarousel('urbano', 11);
+            initializeCarousel('aventura', 7);
+            initializeCarousel('industrial', 3);
+        });
+    </script>
+</body>
+</html>
